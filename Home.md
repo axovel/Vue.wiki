@@ -11,8 +11,20 @@ example of v-bind       :alt="description"
 			:href="url"
 			:title="toolTip"
 			:class="isActive"
-			:style="isStyle"	
+			:style="isStyle"
 
+* The double mustaches interprets the data as plain text, not HTML. In order to output real HTML, you will need 
+  to use triple mustaches: <div>{{{ raw_html }}}</div>
+
+* Mustaches can also be used inside HTML attributes: <div id="item-{{ id }}"></div>
+
+# JavaScript Expressions
+* So far we’ve only been binding to simple property keys in our templates. But Vue.js actually supports the full power of JavaScript expressions inside data bindings: 
+
+{{ number + 1 }}
+{{ ok ? 'YES' : 'NO' }}
+{{ message.split('').reverse().join('') }}
+	
 * conditional rendering data v-if, v-else, v-else-if.
 
 * v-for for display a list of an array and key is represent a particular data id.
@@ -22,6 +34,27 @@ example of v-bind       :alt="description"
 ** @mouseover="updateProduct(variant.variantColor)"
 
 ** @click event.
+
+
+# Filters
+  *Vue.js allows you to append optional “filters” to the end of an expression, denoted by the “pipe” symbol:
+
+   ---{{ message | capitalize }}
+
+* Filters can be chained:
+
+{{ message | filterA | filterB }}
+
+* Filters can also take arguments:
+
+{{ message | filterA 'arg1' arg2 }}
+
+#
+v-on Shorthand
+<!-- full syntax -->
+<a v-on:click="doSomething"></a>
+<!-- shorthand -->
+<a @click="doSomething"></a>
 
 
 //  ## 

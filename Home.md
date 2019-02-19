@@ -1,8 +1,8 @@
 //  Vue JS Development 
 
-## Add chrome extention for vue devtool.
+* Add chrome extention for vue devtool.
 
-## Vue instance is root of vue application.
+* Vue instance is root of vue application.
 
 * el property for plugin in div
 * {{}} expresion are used to perform various action like display data conditional operations etc.
